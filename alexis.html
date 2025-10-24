@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProyectoFINAL</title>
+    <link rel="stylesheet" href="alexis.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Alexisweb</h1>
+            <div class="barradebusqueda">
+                <input type="text" placeholder="Buscar">
+                <button onclick="toggleLogin()" id="loginBtn">Login</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>Empanadas</h2>
+                <p><em>Laik si te gustan las empanadas</em></p>
+                <p>Las de jamon y queso 🤤 <strong>lo mas riko</strong></p>
+                <p>En verdad si <a href="#">mi abuela </a>hacia las mejores</p>
+                <div class="Laiks">
+                    <button onclick="addLike('like1')">13 Likes</button>
+                    <span id="like1-count">0</span>
+                </div>
+            </section>
+
+            <section class="definition">
+                <p id="definitionText">Alexisweb es tu lugar feliz</p>
+                <button onclick="addDefinition()">🤑🤑</button>
+            </section>
+
+        </main>
+
+    <script>
+        let loggedIn = false;
+
+        function toggleLogin() {
+            const btn = document.getElementById("loginBtn");
+            if (loggedIn) {
+                btn.textContent = "Abrir Sesion";
+                alert("Has cerrado sesion");
+            } else {
+                btn.textContent = "Cerrar sesion";
+                alert("Has abierto sesion");
+            }
+            loggedIn = !loggedIn;
+        }
+
+        function addDefinition() {
+            document.getElementById("definitionText").textContent = "Alexisweb te quiere";
+        }
+
+        function addLike(id) {
+            const countSpan = document.getElementById(id + "-count");
+            let currentLikes = parseInt(countSpan.textContent);
+            currentLikes++;
+            countSpan.textContent = currentLikes;
+            alert("Le has dado me gusta!");
+        }
+    </script>
+</body>
+</html>
